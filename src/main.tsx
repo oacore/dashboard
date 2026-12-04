@@ -11,8 +11,11 @@ import { antdTheme as coreTheme } from '@oacore/core-ui';
 import { antdTheme as localTheme } from '@/config/theme'
 import { setUnauthorizedHandler } from '@/config/auth401Handler';
 import { useAuthStore } from '@/store/authStore';
+import { initAnalytics } from '@/services/analytics.service';
 
 import App from './App'
+
+initAnalytics();
 
 setUnauthorizedHandler(() => {
   useAuthStore.getState().clearSession();

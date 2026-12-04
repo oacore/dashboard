@@ -3,6 +3,8 @@ type EnvConfig = {
   IDP_URL: string
   SENTRY_DSN: string
   GA_TRACKING_CODE: string
+  POSTHOG_KEY: string
+  POSTHOG_HOST: string
   MODE: string
   IS_PRODUCTION: boolean
   IS_DEVELOPMENT: boolean
@@ -23,6 +25,8 @@ export const env: EnvConfig = {
   IDP_URL: import.meta.env.VITE_IDP_URL ?? '',
   SENTRY_DSN: import.meta.env.VITE_SENTRY_DSN ?? '',
   GA_TRACKING_CODE: import.meta.env.VITE_GA_TRACKING_CODE ?? '',
+  POSTHOG_KEY: import.meta.env.VITE_POSTHOG_KEY ?? '',
+  POSTHOG_HOST: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
   MODE: import.meta.env.MODE,
   IS_PRODUCTION: import.meta.env.PROD,
   IS_DEVELOPMENT: import.meta.env.DEV,
