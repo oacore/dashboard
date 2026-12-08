@@ -29,6 +29,11 @@ const MODULE_VIEW_DEDUPE_MS = 1000;
 /** Converts a route sub-path (e.g. "plugins/discovery") into a person-property-safe key. */
 const toPropertyKey = (module: string): string => module.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
 
+/** Tags every event with the build it came from (development / staging / production). */
+const registerEnvironment = (): void => {
+    posthog.register({ environment: env.MODE });
+};
+
 export const initAnalytics = (): void => {
     if (!isPosthogEnabled || isInitialised) return;
 
@@ -45,7 +50,7 @@ export const initAnalytics = (): void => {
         disable_session_recording: true,
         mask_all_text: true,
     });
-    posthog.register({ environment: env.MODE });
+    registerEnvironment();
     isInitialised = true;
 };
 
@@ -80,6 +85,9 @@ export const resetAnalyticsUser = (): void => {
 
     if (isPosthogEnabled) {
         posthog.reset();
+        // reset() also clears registered properties, so restore the environment tag;
+        // otherwise events after a logout and re-login in the same tab go out untagged.
+        registerEnvironment();
     }
 };
 
