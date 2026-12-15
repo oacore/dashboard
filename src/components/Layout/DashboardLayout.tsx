@@ -42,6 +42,7 @@ import repositoryIcon from '@/assets/icons/repositoryIcon.svg';
 import enrichment from '@/assets/icons/enrichment.svg';
 import { useDashboardDataProviderSync } from '@hooks/useDashboardDataProviderSync';
 import { useCurrentUser } from '@hooks/useUser';
+import { useModuleAnalytics } from '@hooks/useModuleAnalytics';
 import DashboardGuide from '@features/DashboardGuide/DashboardGuide';
 import { useTutorialStore } from '@features/DashboardGuide/store/tutorialStore.ts';
 import './styles.css';
@@ -85,7 +86,7 @@ export function DashboardLayout() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const navigate = useNavigate();
-    const { buildPath, currentSubPath } = useDashboardRoute();
+    const { buildPath, currentSubPath, dataProviderId: routeDataProviderId } = useDashboardRoute();
     const { user, logout } = useAuthStore();
     const {
         selectedDataProvider,
@@ -109,6 +110,7 @@ export function DashboardLayout() {
         (hasStatisticsData && statistics.countMetadata == null);
 
     useCurrentUser();
+    useModuleAnalytics(currentSubPath, routeDataProviderId);
 
     const { dataProviders: storeDataProviders, isLoading, isError } = useDashboardDataProviderSync(user?.id || null);
 

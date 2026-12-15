@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { authService } from '../services/auth.service';
 import { captureHandledError } from '@/utils/captureHandledError';
+import { resetAnalyticsUser } from '@/services/analytics.service';
 
 export interface User {
     id: string;
@@ -100,6 +101,7 @@ export const useAuthStore = create<AuthState & AuthActions>()(
                     });
                     // logout even if API call fails
                 } finally {
+                    resetAnalyticsUser();
                     set({
                         user: null,
                         isAuthenticated: false,
@@ -115,6 +117,7 @@ export const useAuthStore = create<AuthState & AuthActions>()(
              * Use when handling 401 to avoid triggering another request.
              */
             clearSession: () => {
+                resetAnalyticsUser();
                 set({
                     user: null,
                     isAuthenticated: false,
