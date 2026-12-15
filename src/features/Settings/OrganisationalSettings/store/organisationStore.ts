@@ -12,6 +12,7 @@ export interface BillingPlan {
 }
 
 export interface OrganisationData {
+  id?: number;
   name?: string;
   rorId?: string;
   rorName?: string;

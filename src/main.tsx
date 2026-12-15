@@ -15,7 +15,8 @@ import { initAnalytics } from '@/services/analytics.service';
 
 import App from './App'
 
-initAnalytics();
+// The persisted session is restored synchronously from localStorage, so the user id is known here.
+initAnalytics(useAuthStore.getState().user?.id);
 
 setUnauthorizedHandler(() => {
   useAuthStore.getState().clearSession();

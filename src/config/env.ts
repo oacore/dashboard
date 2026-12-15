@@ -26,7 +26,7 @@ export const env: EnvConfig = {
   SENTRY_DSN: import.meta.env.VITE_SENTRY_DSN ?? '',
   GA_TRACKING_CODE: import.meta.env.VITE_GA_TRACKING_CODE ?? '',
   POSTHOG_KEY: import.meta.env.VITE_POSTHOG_KEY ?? '',
-  POSTHOG_HOST: import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
+  POSTHOG_HOST: import.meta.env.VITE_POSTHOG_HOST || 'https://eu.i.posthog.com',
   MODE: import.meta.env.MODE,
   IS_PRODUCTION: import.meta.env.PROD,
   IS_DEVELOPMENT: import.meta.env.DEV,
