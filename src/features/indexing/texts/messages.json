@@ -265,6 +265,15 @@
         "details": []
     },
     {
+        "type": "OUTPUT_PAGE_FORBIDDEN",
+        "severity": "ERROR",
+        "trigger": "The output page returned 403 Forbidden",
+        "title": "Access to the output page is forbidden",
+        "description": "Your repository returned a 403 Forbidden response when we requested the output page, so we could not look for the full text.",
+        "resolution": "Please check whether your server, firewall or bot protection blocks requests from CORE, and allow access to your output pages. If access is restricted on purpose, no action is needed.",
+        "details": ["url"]
+    },
+    {
         "type": "ATTACHMENT_SIZE_LIMIT_REACHED",
         "matches": [
             "ATTACHMENT_TOO_BIG"
